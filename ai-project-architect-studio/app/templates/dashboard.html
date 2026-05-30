@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="toolbar">
+  <div>
+    <p class="eyebrow">Project planner</p>
+    <h1>Turn rough ideas into build-ready architecture.</h1>
+  </div>
+  <span class="status-pill">No secrets required in demo mode</span>
+</section>
+
+<section class="grid two-column">
+  <form class="panel generate-form" method="post" action="/projects/generate">
+    <h2>Create Project Plan</h2>
+    <label>
+      Project idea
+      <textarea name="idea" minlength="10" maxlength="4000" required placeholder="Example: Build an AI research assistant that lets users upload PDFs, ask questions, and export citations."></textarea>
+    </label>
+
+    <div class="form-row">
+      <label>
+        Complexity
+        <select name="complexity">
+          <option value="portfolio">Portfolio</option>
+          <option value="startup-mvp">Startup MVP</option>
+          <option value="enterprise">Enterprise</option>
+        </select>
+      </label>
+      <label>
+        Target users
+        <input name="target_users" value="developers and students">
+      </label>
+    </div>
+
+    <label>
+      Preferred stack
+      <input name="preferred_stack" value="FastAPI, LangChain, PostgreSQL, simple web UI">
+    </label>
+
+    <button type="submit" data-loading-text="Generating plan...">Generate Plan</button>
+  </form>
+
+  <section class="panel">
+    <h2>Recent Projects</h2>
+    {% if projects %}
+      <div class="project-list">
+        {% for project in projects %}
+          <a class="project-card" href="/projects/{{ project.id }}">
+            <strong>{{ project.title }}</strong>
+            <span>{{ project.idea[:130] }}{% if project.idea|length > 130 %}...{% endif %}</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">Generated projects will appear here.</p>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}
+

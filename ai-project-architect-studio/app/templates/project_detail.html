@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="toolbar">
+  <div>
+    <p class="eyebrow">Generated plan</p>
+    <h1>{{ project.title }}</h1>
+  </div>
+  <form method="post" action="/projects/{{ project.id }}/export">
+    <button type="submit">Export Markdown</button>
+  </form>
+</section>
+
+<section class="grid detail-grid">
+  <article class="panel plan-panel">
+    <h2>Project Blueprint</h2>
+    <pre class="markdown-preview">{{ project.generated_plan_markdown }}</pre>
+  </article>
+
+  <aside class="panel chat-panel" id="chat">
+    <h2>Refinement Chat</h2>
+    <div class="message-list">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="message {{ message.role }}">
+            <strong>{{ message.role|capitalize }}</strong>
+            <p>{{ message.content }}</p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="empty">Ask for a roadmap change, extra API routes, stronger security, or simpler MVP scope.</p>
+      {% endif %}
+    </div>
+
+    <form method="post" action="/projects/{{ project.id }}/chat" class="chat-form">
+      <textarea name="message" minlength="2" maxlength="2000" required placeholder="Example: Add a RAG knowledge base phase and make the testing plan stronger."></textarea>
+      <button type="submit" data-loading-text="Refining...">Send</button>
+    </form>
+  </aside>
+</section>
+{% endblock %}
+
