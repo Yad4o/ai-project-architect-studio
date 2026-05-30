@@ -1,6 +1,7 @@
 # Python
 __pycache__/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
@@ -31,4 +32,3 @@ ai-project-architect-studio/exports/
 Thumbs.db
 .vscode/
 .idea/
-
