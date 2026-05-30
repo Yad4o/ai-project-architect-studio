@@ -41,6 +41,8 @@ AI_PROVIDER=openai
 OPENAI_API_KEY=your_key_here
 ```
 
+Python 3.11+ is supported locally. The Docker image uses Python 3.12.
+
 ## Architecture
 
 ```text
@@ -64,4 +66,3 @@ uvicorn app.main:app --reload
 - API keys are read from process environment.
 - Generated exports are ignored by Git.
 - The app does not log API keys or raw environment values.
-
