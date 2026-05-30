@@ -1,9 +1,15 @@
+from __future__ import annotations
+
 from datetime import UTC, datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
+
+if TYPE_CHECKING:
+    from app.models.message import Message
 
 
 class Project(Base):
@@ -27,11 +33,11 @@ class Project(Base):
         onupdate=lambda: datetime.now(UTC),
     )
 
-    sections: Mapped[list["ProjectSection"]] = relationship(
+    sections: Mapped[list[ProjectSection]] = relationship(
         back_populates="project",
         cascade="all, delete-orphan",
     )
-    messages: Mapped[list["Message"]] = relationship(
+    messages: Mapped[list[Message]] = relationship(
         back_populates="project",
         cascade="all, delete-orphan",
     )
@@ -51,4 +57,3 @@ class ProjectSection(Base):
     )
 
     project: Mapped[Project] = relationship(back_populates="sections")
-

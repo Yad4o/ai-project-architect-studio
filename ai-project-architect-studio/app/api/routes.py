@@ -21,8 +21,9 @@ def health() -> dict[str, str]:
 def dashboard(request: Request, db: DbDep, settings: SettingsDep):
     service = ProjectService(db, settings)
     return templates.TemplateResponse(
+        request,
         "dashboard.html",
-        {"request": request, "projects": service.list_projects(), "settings": settings},
+        {"projects": service.list_projects(), "settings": settings},
     )
 
 
@@ -54,9 +55,9 @@ def project_detail(project_id: int, request: Request, db: DbDep, settings: Setti
     if not project:
         raise HTTPException(status_code=404, detail="Project not found")
     return templates.TemplateResponse(
+        request,
         "project_detail.html",
         {
-            "request": request,
             "project": project,
             "messages": service.list_messages(project),
             "settings": settings,
@@ -82,4 +83,3 @@ def export_project(project_id: int, db: DbDep, settings: SettingsDep):
         raise HTTPException(status_code=404, detail="Project not found")
     path = service.export_markdown(project)
     return FileResponse(path, media_type="text/markdown", filename=path.name)
-

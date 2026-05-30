@@ -249,12 +249,10 @@ class OpenAILangChainProvider(AIProvider):
 
         model = ChatOpenAI(model=self.settings.openai_model, api_key=self.settings.openai_api_key)
         response = await model.ainvoke(
-            (
-                "Refine this project plan with a concise, actionable update.\n\n"
-                f"Project title: {plan.title}\n"
-                f"Summary: {plan.summary}\n"
-                f"User request: {request.message}"
-            )
+            "Refine this project plan with a concise, actionable update.\n\n"
+            f"Project title: {plan.title}\n"
+            f"Summary: {plan.summary}\n"
+            f"User request: {request.message}"
         )
         return str(response.content)
 
@@ -270,4 +268,3 @@ def _title_from_idea(idea: str) -> str:
     words = [word.strip(".,:;!?") for word in cleaned.split()[:6]]
     title = " ".join(word.capitalize() for word in words if word)
     return title or "AI Project Architect Studio"
-

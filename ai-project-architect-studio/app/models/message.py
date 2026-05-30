@@ -1,9 +1,15 @@
+from __future__ import annotations
+
 from datetime import UTC, datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
+
+if TYPE_CHECKING:
+    from app.models.project import Project
 
 
 class Message(Base):
@@ -17,5 +23,4 @@ class Message(Base):
         DateTime(timezone=True), default=lambda: datetime.now(UTC)
     )
 
-    project: Mapped["Project"] = relationship(back_populates="messages")
-
+    project: Mapped[Project] = relationship(back_populates="messages")
